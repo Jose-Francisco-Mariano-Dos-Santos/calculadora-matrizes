@@ -15,6 +15,7 @@ def matriz_cria(linhas, colunas):
                 matriz_de_retorno.append(matriz_temporaria.copy())
         else:
             matriz_de_retorno.append(matriz_temporaria.copy())
+        contador+=1
     return matriz_de_retorno
 
 # Função que compara dus matrizes a partir do tamanho de cada uma e do primeiro elemento da mesma:
@@ -64,3 +65,13 @@ def matriz_subt(a, b):
     else:              #|
         return False   #|Faz parte da condicinal, retornando False caso as duas matrizes se difiram em tamanho
 
+# Função simples para amostrar/printar uma matriz de forma agradavel para leitura
+def matriz_amost(matriz):
+    for i in range(len(matriz)):
+        print(f"{matriz[i]}\n")
+
+a=matriz_cria(2, 2)
+b=matriz_cria(2, 2)
+print(matriz_comp(a, b))
+matriz_amost(matriz_soma(a, b))
+matriz_amost(matriz_subt(a, b))
