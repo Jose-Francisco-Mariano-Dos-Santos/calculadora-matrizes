@@ -48,7 +48,7 @@ def matrix_subt():
     p=[]
     if matrix_comp(a, b):
         y_tam = len(s) + 1
-        x_tam = len(a[0] + 1
+        x_tam = len(a[0] + 1)
         for z in range(0, y_tam):
             for x in range(0, x_tam):
                 p.append(a[z][x] - b[z][x])
