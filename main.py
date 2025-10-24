@@ -70,8 +70,3 @@ def matriz_amost(matriz):
     for i in range(len(matriz)):
         print(f"{matriz[i]}\n")
 
-a=matriz_cria(2, 2)
-b=matriz_cria(2, 2)
-print(matriz_comp(a, b))
-matriz_amost(matriz_soma(a, b))
-matriz_amost(matriz_subt(a, b))
