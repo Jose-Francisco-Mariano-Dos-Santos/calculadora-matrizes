@@ -1,27 +1,14 @@
-import NumPy
-
-
 # Função que cria e define os valores dos elementos da matriz apos receber o numero de linhas e colunas:
 # Patch futuro que permite definir o valor da matriz sem ter a necessidade de abrir o terminal para preencher os valores
 def matriz_cria(linhas, colunas):
     matriz_de_retorno = []  # Matriz de retorno do programa
     contador = 0  # Varivel simples para repetição
-    while (
-        contador < linhas
-    ):  # | Repetição while simples e eficiente, que retorna erro caso seja passado um valor negativo
-        matriz_temporaria = [
-            float(i) for i in input().split(" ")
-        ]  # | Entretanto ao mudar o sistema para uma versão tolerante a erros  usar um loop for
-        if len(matriz_temporaria) < colunas:  # |
-            string_dos_zeros_para_adicionar_na_linha = "0" * (
-                colunas - len(matriz_temporaria)
-            )
-            zeros_em_lista_para_adicionar_na_linha = [
-                float(i) for i in string_dos_zeros_para_adicionar_na_linha
-            ]
-            matriz_de_retorno.append(
-                matriz_temporaria.extend(zeros_em_lista_para_adicionar_na_linha.copy())
-            )
+    while (contador < linhas):                                      # | Repetição while simples e eficiente, que retorna erro caso seja passado um valor negativo
+        matriz_temporaria = [float(i) for i in input().split(" ")]  # | Entretanto ao mudar o sistema para uma versão tolerante a erros  usar um loop for
+        if len(matriz_temporaria) < colunas:                        # |
+            string_dos_zeros_para_adicionar_na_linha = "0" * (colunas - len(matriz_temporaria))
+            zeros_em_lista_para_adicionar_na_linha = [float(i) for i in string_dos_zeros_para_adicionar_na_linha]
+            matriz_de_retorno.append(matriz_temporaria.extend(zeros_em_lista_para_adicionar_na_linha.copy()))
         elif len(matriz_temporaria) > colunas:
             for i in range(len(matriz_temporaria), colunas):
                 del matriz_temporaria[i]
@@ -40,9 +27,7 @@ def matriz_comp(a, b):
     if len(a) != len(b):  # Verifica se a quantidade de linhas em a e b são as mesmas
         return False
     else:
-        if (
-            colunas_em_a != colunas_em_b
-        ):  # Verica se a quantidade de colunas em a e b são as mesmas
+        if (colunas_em_a != colunas_em_b):  # Verica se a quantidade de colunas em a e b são as mesmas
             return False
         else:
             return True
@@ -53,21 +38,13 @@ def matriz_comp(a, b):
 def matriz_soma(a, b):
     matriz_de_retorno = []  # Matriz de retorno do programa
     matriz_temporaria = []  # Matriz temporaria que ira armazenar os valores de cada linha, antes de adicionarmos a matriz_de_retorno
-    if matriz_comp(
-        a, b
-    ):  # Condicinal para saber se as matrizes tem tamanho igual, para efetuar a soma das mesmas
-        linhas_em_a_b = len(a)  # |
-        colunas_em_a_b = len(
-            a[0]
-        )  # |Algoritmo simples para retornar cada localização possivel de cada item nas matrizes
-        for y in range(0, linhas_em_a_b):  # |
+    if matriz_comp(a, b):   # Condicinal para saber se as matrizes tem tamanho igual, para efetuar a soma das mesmas
+        linhas_em_a_b = len(a)                  # |
+        colunas_em_a_b = len(a[0])              # |Algoritmo simples para retornar cada localização possivel de cada item nas matrizes
+        for y in range(0, linhas_em_a_b):       # |
             for x in range(0, colunas_em_a_b):  # |
-                matriz_temporaria.append(
-                    a[y][x] + b[y][x]
-                )  # Soma cada elemento de cada uma das matrizes
-            matriz_de_retorno.append(
-                matriz_temporaria.copy()
-            )  # Adiciona a matriz_temporaria(que armazena por sua vez a linha y+1) na matriz_de_retorno
+                matriz_temporaria.append(a[y][x] + b[y][x])  # Soma cada elemento de cada uma das matrizes
+            matriz_de_retorno.append(matriz_temporaria.copy())  # Adiciona a matriz_temporaria(que armazena por sua vez a linha y+1) na matriz_de_retorno
             matriz_temporaria.clear()  # Limpa a matriz_temporaria para uma nova repetição
         return matriz_de_retorno  # Retornar a matriz_de_retorno
     else:  # |
@@ -79,24 +56,16 @@ def matriz_soma(a, b):
 def matriz_subt(a, b):
     matriz_de_retorno = []  # Matriz de retorno do programa
     matriz_temporaria = []  # Matriz temporaria que ira armazenar os valores de cada linha, antes de adicionarmos a matriz_de_retorno
-    if matriz_comp(
-        a, b
-    ):  # Condicinal para saber se as matrizes tem tamanho igual, para efetuar a subtração das mesmas
-        linhas_em_a_b = len(a)  # |
-        colunas_em_a_b = len(
-            a[0]
-        )  # |Algoritmo simples para retornar cada localização possivel de cada item nas matrizes
-        for y in range(0, linhas_em_a_b):  # |
+    if matriz_comp(a, b):   # Condicinal para saber se as matrizes tem tamanho igual, para efetuar a subtração das mesmas
+        linhas_em_a_b = len(a)                  # |
+        colunas_em_a_b = len(a[0])              # |Algoritmo simples para retornar cada localização possivel de cada item nas matrizes
+        for y in range(0, linhas_em_a_b):       # |
             for x in range(0, colunas_em_a_b):  # |
-                matriz_temporaria.append(
-                    a[y][x] - b[y][x]
-                )  # Subtrai cad elemento de cada uma das matrizes
-            matriz_de_retorno.append(
-                matriz_temporaria.copy()
-            )  # Adiciona a matriz_temporaria(que armazena por usa vez alinha y+1) na matriz_de_retorno
-            matriz_temporaria.clear()  # Limpa a matriz_temporaria para uma nova repetição
-        return matriz_de_retorno  # retorna a matriz_de_retorno
-    else:  # |
+                matriz_temporaria.append(a[y][x] - b[y][x])     # Subtrai cad elemento de cada uma das matrizes
+            matriz_de_retorno.append(matriz_temporaria.copy())  # Adiciona a matriz_temporaria(que armazena por usa vez alinha y+1) na matriz_de_retorno
+            matriz_temporaria.clear()                           # Limpa a matriz_temporaria para uma nova repetição
+        return matriz_de_retorno                                # retorna a matriz_de_retorno
+    else:             # |
         return False  # |Faz parte da condicinal, retornando False caso as duas matrizes se difiram em tamanho
 
 
@@ -104,3 +73,33 @@ def matriz_subt(a, b):
 def matriz_amost(matriz):
     for i in range(len(matriz)):
         print(f"{matriz[i]}\n")
+def interface():
+    try:
+        uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n"))
+        if uy != 1 and uy != 2 and uy != 3:
+            print(f"Digite um numero valido.\n")
+            interface()
+        l_a = int(input("Quantas linhas (a) tera:\n"))
+        c_a = int(input("Quantas colunas (a) tera:\n"))
+        l_b = int(input("Quantas linhas (b) tera:\n"))
+        c_b = int(input("Quantas colunas (b) tera:\n"))
+        print("Escreva cada linha de cada matriz, separando-as por Enter as linhas e os elementos por espaço")
+        print("Matriz (a)")
+        a = matriz_cria(l_a, c_a)
+        print("\nMatriz (b)")
+        b = matriz_cria(l_b, c_b)
+        if uy == 1:
+            c = matriz_soma(a, b)
+            matriz_amost(c)
+        elif uy == 2:
+            c = matriz_subt(a, b)
+            matriz_amost(c)
+        elif uy == 3:
+            if matriz_comp(a, b) == True:
+                print("As matrizes podem ser somadas e subtraidas")
+            else:
+                print("As matrizes não podem ser somadas e nem subtraidas")
+    except Exception as e:
+        print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
+
+interface()
