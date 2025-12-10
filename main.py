@@ -16,7 +16,9 @@ def matriz_cria(linhas, colunas):
         else:
             matriz_de_retorno.append(matriz_temporaria.copy())
         contador += 1
-    return matriz_de_retorno
+    nome = input("Digite o nome que sera dado para essa variavel.")
+    globals()[nome] = matriz_de_retorno
+    return nome
 
 
 # Função que compara dus matrizes a partir do tamanho de cada uma e do primeiro elemento da mesma:
@@ -70,9 +72,42 @@ def matriz_subt(a, b):
 
 
 # Função simples para amostrar/printar uma matriz de forma agradavel para leitura
-def matriz_amost(matriz):
+def matriz_amost(matriz, nome=None):
+    print(nome, end="  ")
+    for i in range(1, len(matriz)+1):
+        if i != len(matriz):
+                print(i, end="   ")
+        elif i == len(matriz):
+            print(i)
     for i in range(len(matriz)):
-        print(f"{matriz[i]}\n")
+        print(i+1, end=" ")
+        matriz_i = matriz[i]
+        for z in range(len(matriz_i)):
+            if z == len(matriz_i)-1:
+                print(matriz[i][z])
+            else:
+                print(matriz[i][z], end=" ")    
+
+# Função para adionar, remover e ou alterar uma linha, coluna ou elemento de uma determinada matriz 2d
+def matriz_altr(matriz):
+    matriz_amost(matriz)
+    a = int(input("Digite 1 pra adicionar, 2 para remover e 3 para alterar as coisas, coloque na frente do mesmo digito 1 para linha, 2 para colunas e 3 para items "))
+    if a == 11:
+        matriz_temporaria = [float(i) for i in input().split(" ")]
+        if len(matriz_temporaria) != len(matriz[0]):
+            matriz_altr(matriz)
+        return matriz.append(matriz_temporaria.copy())
+    elif a == 12:
+        matriz_temporaria = [float(i) for i in input().split(" ")]
+        if len(matriz_temporaria) != len(matriz):
+            matriz_altr(matriz)
+        for i, z in enumerate(matriz_temporaria):
+            matriz[i].append(z)
+        return matriz
+    elif a == 13:
+
+
+
 def interface():
     try:
         uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n"))
@@ -102,4 +137,5 @@ def interface():
     except Exception as e:
         print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
 
-interface()
+nomedamatriz = matriz_cria(2, 2)
+matriz_amost(globals()[nomedamatriz], nomedamatriz)
