@@ -88,29 +88,85 @@ def matriz_amost(matriz, nome=None):
             else:
                 print(matriz[i][z], end=" ")    
 
-# Função para adionar, remover e ou alterar uma linha, coluna ou elemento de uma determinada matriz 2d
-def matriz_altr(matriz):
-    matriz_amost(matriz)
-    a = int(input("Digite 1 pra adicionar, 2 para remover e 3 para alterar as coisas, coloque na frente do mesmo digito 1 para linha, 2 para colunas e 3 para items "))
+# Função para adionar, remover e ou alterar uma linha, coluna de uma determinada matriz 2d
+def matriz_altr():
+    k = globals()
+    print(k)
+    a = int(input("Digite 1 pra adicionar, 2 para remover e 3 para alterar as coisas, coloque na frente do mesmo digito 1 para linha, 2 para colunas e 3 para items. \n Digite 999 para voltar para a interface de operaçoes "))
     if a == 11:
-        matriz_temporaria = [float(i) for i in input().split(" ")]
-        if len(matriz_temporaria) != len(matriz[0]):
-            matriz_altr(matriz)
-        return matriz.append(matriz_temporaria.copy())
+        definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:\n")
+        matriz = globals()[definir_matriz]
+        matriz_amost(matriz)
+        try:
+            matriz_temporaria = [float(i) for i in input().split(" ")]
+            if len(matriz_temporaria) != len(matriz[0]):
+                matriz_altr(matriz)
+            return matriz.append(matriz_temporaria.copy())
+        except Exception as e:
+            print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
     elif a == 12:
-        matriz_temporaria = [float(i) for i in input().split(" ")]
-        if len(matriz_temporaria) != len(matriz):
-            matriz_altr(matriz)
-        for i, z in enumerate(matriz_temporaria):
-            matriz[i].append(z)
-        return matriz
-    elif a == 13:
-
-
+        try:
+            definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:\n")
+            matriz = globals()[definir_matriz]
+            matriz_amost(matriz)
+            matriz_temporaria = [float(i) for i in input().split(" ")]
+            if len(matriz_temporaria) != len(matriz):
+                matriz_altr(matriz)
+            for i, z in enumerate(matriz_temporaria):
+                matriz[i].append(z)
+            return matriz
+        except Exception as e:
+            print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
+    elif a == 21:
+        try:
+            definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:\n")
+            matriz_temporaria = globals()[definir_matriz]
+            matriz_amost(matriz_temporaria)
+            print("Qual sera a linha a ser retirada:\n")
+            indice_y_remove = float(input("Digite o valor que esse item tera depois:\n"))
+            matriz_temporaria.pop(indice_y_remove)
+            globals()[definir_matriz] = matriz_temporaria
+        except Exception as e:
+            print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
+    elif a == 22:
+        try:
+            definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:\n")
+            matriz_temporaria = globals()[definir_matriz]
+            matriz_temporaria1 = matriz_temporaria
+            matriz_amost(matriz_temporaria)
+            print("Qual sera a linha a ser retirada:\n")
+            indice_x_remove = int(input("Digite a coluna que sera retirada:\n")) - 1
+            for item in matriz_temporaria:
+                item.pop(indice_x_remove)
+                matriz_temporaria1 += item
+            matriz_temporaria = matriz_temporaria1
+            matriz_temporaria1.clear()
+            globals()[definir_matriz] = matriz_temporaria
+        except Exception as e:
+            print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
+    elif a == 999:
+        interface()
+    else:
+        print("Voçe excutou o programa de forma inadequada.\n")
+        matriz_altr(matriz)
+        ''' 
+        try:
+            definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:")
+            matriz_amost(definir_matriz)
+            x = int(input("Digite a coluna do item:\n"))
+            y = int(input("Digite a linha do item:\n"))
+            valor_substituição = float(input("Digite o valor que esse item tera depois:\n"))
+            matriz_temporaria = globals()[definir_matriz]
+            matriz_temporaria[y][x] = valor_substituição
+            globals()[definir_matriz] = matriz_temporaria
+            matriz_amost(matriz_temporaria)
+        except Exception as e:
+            print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
+        '''
 
 def interface():
     try:
-        uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n"))
+        uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n \t 4.Edição das matrizes existentes"))
         if uy != 1 and uy != 2 and uy != 3:
             print(f"Digite um numero valido.\n")
             interface()
@@ -126,14 +182,28 @@ def interface():
         if uy == 1:
             c = matriz_soma(a, b)
             matriz_amost(c)
+            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+            if k == "y":
+                interface()
         elif uy == 2:
             c = matriz_subt(a, b)
             matriz_amost(c)
+            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+            if k == "y":
+                interface()
         elif uy == 3:
             if matriz_comp(a, b) == True:
                 print("As matrizes podem ser somadas e subtraidas")
+            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+            if k == "y":
+                interface()
             else:
                 print("As matrizes não podem ser somadas e nem subtraidas")
+            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+            if k == "y":
+                interface()
+        elif uy == 4:
+            matriz_altr()
     except Exception as e:
         print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
 
