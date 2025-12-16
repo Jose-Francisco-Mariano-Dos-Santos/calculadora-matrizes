@@ -1,5 +1,6 @@
 # Função que cria e define os valores dos elementos da matriz apos receber o numero de linhas e colunas:
 # Patch futuro que permite definir o valor da matriz sem ter a necessidade de abrir o terminal para preencher os valores
+
 def matriz_cria(linhas, colunas):
     matriz_de_retorno = []  # Matriz de retorno do programa
     contador = 0  # Varivel simples para repetição
@@ -83,10 +84,11 @@ def matriz_amost(matriz, nome=None):
         print(i+1, end=" ")
         matriz_i = matriz[i]
         for z in range(len(matriz_i)):
+            define_matrix = matriz[i][z]
             if z == len(matriz_i)-1:
-                print(matriz[i][z])
+                print(f"{define_matrix:.2f}" )
             else:
-                print(matriz[i][z], end=" ")    
+                print(f"{define_matrix:.2f}", end=" " )
 
 # Função para adionar, remover e ou alterar uma linha, coluna de uma determinada matriz 2d
 def matriz_altr():
@@ -100,7 +102,7 @@ def matriz_altr():
         try:
             matriz_temporaria = [float(i) for i in input().split(" ")]
             if len(matriz_temporaria) != len(matriz[0]):
-                matriz_altr(matriz)
+                matriz_altr()
             return matriz.append(matriz_temporaria.copy())
         except Exception as e:
             print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
@@ -111,7 +113,7 @@ def matriz_altr():
             matriz_amost(matriz)
             matriz_temporaria = [float(i) for i in input().split(" ")]
             if len(matriz_temporaria) != len(matriz):
-                matriz_altr(matriz)
+                matriz_altr()
             for i, z in enumerate(matriz_temporaria):
                 matriz[i].append(z)
             return matriz
@@ -132,23 +134,67 @@ def matriz_altr():
         try:
             definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:\n")
             matriz_temporaria = globals()[definir_matriz]
-            matriz_temporaria1 = matriz_temporaria
-            matriz_amost(matriz_temporaria)
-            print("Qual sera a linha a ser retirada:\n")
+            matriz_amost(matriz_temporaria) 
             indice_x_remove = int(input("Digite a coluna que sera retirada:\n")) - 1
-            for item in matriz_temporaria:
-                item.pop(indice_x_remove)
-                matriz_temporaria1 += item
-            matriz_temporaria = matriz_temporaria1
-            matriz_temporaria1.clear()
+            for i in range(len(matriz_temporaria)):
+                matriz_temporaria[i].pop(indice_x_remove)
             globals()[definir_matriz] = matriz_temporaria
         except Exception as e:
             print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
+    elif a == 23:
+        try:
+            definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:\n")
+            matriz_temporaria = globals()[definir_matriz]
+            matriz_amost(matriz_temporaria)
+            indice_y_remove = input("Qual sera a linha do item a ser retirado:\n")
+            indice_x_remove = input("Qual sera a coluna do item a ser retirado:\n")
+            matriz_temporaria[indice_y_remove].pop(indice_x_remove)
+            matriz_temporaria[indice_y_remove].insert(indice_x_remove, 0.00)
+            globals()[definir_matriz] = matriz_temporaria
+        except Exception as e:
+            print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
+    elif a == 32:
+        try:
+            definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:\n")
+            matriz_temporaria = globals()[definir_matriz]
+            matriz_amost(matriz_temporaria)
+            indice_x_alterar = int(input("Qual sera a coluna do item a ser alterada:\n")) - 1
+            print(f"Digite os novos valores para esta coluna, respectivamente de cima para baixo:\nSão um total de {len(matriz_temporaria[0][0])} elementos na coluna:")
+            elementos = [float(i) for i in input().split(" ")]
+            print("Para fins de manter as matrizes mais formalizadas, qualquer valor adicional passado sera adionado em novas linhas zeradas.")
+            if len(elementos) > len(matriz_temporaria):
+                string_de_zeros_para_adicionar_linhas = "0" * (len(matriz_temporaria[0]))
+                diferença_de_elementos_no_eixo_y = len(elementos) - len(matriz_temporaria)
+                for i in range(diferença_de_elementos_no_eixo_y):
+                    lista_de_zeros_para_completar_as_linhas = [float(i) for i in string_de_zeros_para_adicionar_linhas.split()]
+                    matriz_temporaria.extend(lista_de_zeros_para_completar_as_linhas.copy())
+                for i in range(matriz_temporaria):
+                    matriz_temporaria[i].pop(indice_x_alterar)
+                    elemento_temporario = elementos
+                    matriz_temporaria[i].insert(indice_x_alterar, elemento_temporario)
+                globals()[definir_matriz] = matriz_temporaria
+            if len(elementos) < len(matriz_temporaria):
+                string_de_zeros_para_completar_as_linhas = "0" * (len(matriz_temporaria) - len(elementos))
+                lista_de_zeros_para_completar_as_linhas = [float(i) for i in string_de_zeros_para_completar_as_linhas.split()]
+                elementos.extend(lista_de_zeros_para_completar_as_linhas.copy())
+                for i in range(matriz_temporaria):
+                    matriz_temporaria[i].pop(indice_x_alterar)
+                    elemento_temporario = elementos
+                    matriz_temporaria[i].insert(indice_x_alterar, elemento_temporario)
+            if len(elementos) == len(matriz_temporaria):
+                for i in range(matriz_temporaria):
+                    matriz_temporaria[i].pop(indice_x_alterar)
+                    elemento_temporario = elementos
+                    matriz_temporaria[i].insert(indice_x_alterar, elemento_temporario)
+        except Exception as e:
+            print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
+    elif a == 31:
+        
     elif a == 999:
         interface()
     else:
         print("Voçe excutou o programa de forma inadequada.\n")
-        matriz_altr(matriz)
+        matriz_altr()
         ''' 
         try:
             definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:")
