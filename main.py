@@ -53,6 +53,7 @@ def matriz_soma():
     amots_matriz()
     matriz1 = input("Digite o nome completo da matriz que voce quer somar")
     matriz2 = input("Digite o nome completo da segunda matriz que voce quer somar")
+    nome = str(matriz1)+"+"+str(matriz2)
     a = globals()[matriz1]
     b = globals()[matriz2]
     matriz_de_retorno = []  # Matriz de retorno do programa
@@ -65,7 +66,8 @@ def matriz_soma():
                 matriz_temporaria.append(a[y][x] + b[y][x])  # Soma cada elemento de cada uma das matrizes
             matriz_de_retorno.append(matriz_temporaria.copy())  # Adiciona a matriz_temporaria(que armazena por sua vez a linha y+1) na matriz_de_retorno
             matriz_temporaria.clear()  # Limpa a matriz_temporaria para uma nova repetição
-        return matriz_de_retorno  # Retornar a matriz_de_retorno
+        globals()[nome] = matriz_de_retorno
+        matriz_amost(nome)                                # Amostra o resultado da operação
     else:             # |
         print("Estas duas matrizes não podem ser somadas\n")
         return False  # | Faz parte da condicinal, retornando False caso as duas matrizes se difiram em tamanho
@@ -78,6 +80,7 @@ def matriz_subt():
     amots_matriz()
     matriz1 = input("Digite o nome completo da matriz que voce quer subtrair")
     matriz2 = input("Digite o nome completo da segunda matriz que voce quer subtrair")
+    nome = str(matriz1)+"+"+str(matriz2)
     a = globals()[matriz1]
     b = globals()[matriz2]
     matriz_de_retorno = []  # Matriz de retorno do programa
@@ -90,7 +93,8 @@ def matriz_subt():
                 matriz_temporaria.append(a[y][x] - b[y][x])     # Subtrai cad elemento de cada uma das matrizes
             matriz_de_retorno.append(matriz_temporaria.copy())  # Adiciona a matriz_temporaria(que armazena por usa vez alinha y+1) na matriz_de_retorno
             matriz_temporaria.clear()                           # Limpa a matriz_temporaria para uma nova repetição
-        return matriz_de_retorno                                # retorna a matriz_de_retorno
+        globals()[nome] = matriz_de_retorno
+        matriz_amost(nome)                                # Amostra o resultado da operação
     else:             # |
         return False  # |Faz parte da condicinal, retornando False caso as duas matrizes se difiram em tamanho
 
@@ -292,7 +296,51 @@ def matriz_altr():
         except Exception as e:
             print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
         '''
-
+def marca_interface():
+    try:
+        terminal_clear_limpar()
+        print("Digite --> 000 nessa aba para limpar a tela")
+        uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n \t 4.Edição das matrizes existentes\n \t"))
+        if uy != 1 and uy != 2 and uy != 3:
+            print(f"Digite um numero valido.\n")
+            marca_interface() 
+        if uy == 1:
+            matriz_soma()
+            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+            if k == "y":
+                marca_interface()
+        elif uy == 2:
+            matriz_subt()
+            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+            if k == "y":
+                marca_interface()
+        elif uy == 3:
+            matriz1 = input("Digite o nome completo da matriz que voce quer comparar")
+            matriz2 = input("Digite o nome completo da segunda matriz que voce quer comparar")
+            a = globals()[matriz1]
+            b = globals()[matriz2]
+            if matriz_comp(a, b) == True:
+                print("As matrizes podem ser somadas e subtraidas")
+                k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+                if k == "y":
+                    marca_interface()
+            else:
+                print("As matrizes não podem ser somadas e nem subtraidas")
+                k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+                if k == "y":
+                    marca_interface()
+        elif uy == 4:
+            matriz_altr()
+        elif uy == 000:
+            terminal_clear_limpar()
+            marca_interface()
+        elif uy == 999:
+            exit()
+        else:
+            print("Digite um numero/opção valida:\n")
+            marca_interface()
+    except Exception as e:
+        print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
 def interface():
     try:
         print("Crie as suas matrizes:\n")
@@ -300,50 +348,9 @@ def interface():
         while True:
             r = input("Deseja sair desta parte de criar as matrizes: Sim(y)/Não(n):\n")
             if r == "y":
-                break
-            matriz_cria()
-        def marca_interface():
-            terminal_clear_limpar()
-            print("Digite --> 000 nessa aba para limpar a tela")
-            uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n \t 4.Edição das matrizes existentes"))
-            if uy != 1 and uy != 2 and uy != 3:
-                print(f"Digite um numero valido.\n")
-                marca_interface() 
-            if uy == 1:
-                matriz_soma()
-                k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
-                if k == "y":
-                    marca_interface()
-            elif uy == 2:
-                matriz_subt()
-                k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
-                if k == "y":
-                    marca_interface()
-            elif uy == 3:
-                matriz1 = input("Digite o nome completo da matriz que voce quer comparar")
-                matriz2 = input("Digite o nome completo da segunda matriz que voce quer comparar")
-                a = globals()[matriz1]
-                b = globals()[matriz2]
-                if matriz_comp(a, b) == True:
-                    print("As matrizes podem ser somadas e subtraidas")
-                    k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
-                    if k == "y":
-                        marca_interface()
-                else:
-                    print("As matrizes não podem ser somadas e nem subtraidas")
-                    k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
-                    if k == "y":
-                        marca_interface()
-            elif uy == 4:
-                matriz_altr()
-            elif uy == 000:
-                terminal_clear_limpar()
                 marca_interface()
-            elif uy == 999:
-                exit()
             else:
-                print("Digite um numero/opção valida:\n")
-                marca_interface()
+                matriz_cria()
     except Exception as e:
         print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
 
