@@ -6,26 +6,26 @@ def terminal_clear_limpar():
     os.system('cls' if os.name == "nt" else 'clear')
 def matriz_cria():
     try:
-        nome = input("Digite o nome que sera dado a essa nova matriz:    ")
+        nome = str(input("Digite o nome que sera dado a essa nova matriz:    "))
         colunas = int(input("Digite a quantidade de colunas que sera dado a essa nova matriz:     "))
         linhas = int(input("Digite a quantidade de linhas que essa dado a essa nova matriz:     "))
         matriz_de_retorno = []  # Matriz de retorno do programa
         contador = 0  # Varivel simples para repetição
         while (contador < linhas):                                      # | Repetição while simples e eficiente, que retorna erro caso seja passado um valor negativo
-            matriz_temporaria = [float(i) for i in input().split(" ")]  # | Entretanto ao mudar o sistema para uma versão tolerante a erros  usar um loop for
+            matriz_temporaria = [float(i) for i in input().split()]  # | Entretanto ao mudar o sistema para uma versão tolerante a erros  usar um loop for
             if len(matriz_temporaria) < colunas:                        # |
-                string_dos_zeros_para_adicionar_na_linha = "0" * (colunas - len(matriz_temporaria))
-                zeros_em_lista_para_adicionar_na_linha = [float(i) for i in string_dos_zeros_para_adicionar_na_linha]
-                matriz_de_retorno.append(matriz_temporaria.extend(zeros_em_lista_para_adicionar_na_linha.copy()))
+                string_dos_zeros_para_adicionar_na_linha = "0 " * (colunas - len(matriz_temporaria))
+                zeros_em_lista_para_adicionar_na_linha = [float(i) for i in string_dos_zeros_para_adicionar_na_linha.split()]
+                matriz_temporaria.extend(zeros_em_lista_para_adicionar_na_linha)
+                matriz_de_retorno.append(matriz_temporaria.copy())
             elif len(matriz_temporaria) > colunas:
-                for i in range(len(matriz_temporaria), colunas):
-                    del matriz_temporaria[i]
-                    matriz_de_retorno.append(matriz_temporaria.copy())
+                del matriz_temporaria[colunas:]
+                matriz_de_retorno.append(matriz_temporaria.copy())
             else:
                 matriz_de_retorno.append(matriz_temporaria.copy())
             contador += 1
         globals()[nome] = matriz_de_retorno
-        matriz_amost(matriz_de_retorno)
+        matriz_amost(nome)
         return nome
     except Exception as e:
         print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")   
@@ -45,7 +45,7 @@ def matriz_comp(a, b):
         else:
             return True
 
-
+ 
 # Função que soma duas matrizes, percorendo cada elemento da mesma e subtraindo um por um:
 # Patch futuro para permitir a soma de multiplas matrizes de formas eficiente e toleravel a erros e matrizes não feitas nesse sistema
 def matriz_soma():
@@ -101,10 +101,10 @@ def matriz_amost(nome):
         print("Por alguma circunstancia uma matriz não requisitada não foi encontrada")
         return
     matriz = globals()[nome]
-    print(f"{nome}\n---------", end="   ")
+    print(f"\n\n{nome}\n---------", end="\n    ")
     for i in range(1, len(matriz)+1):
         if i != len(matriz):
-                print(i, end="   ")
+                print(i, end="    ")
         elif i == len(matriz):
             print(i)
     for i in range(len(matriz)):
@@ -133,7 +133,7 @@ def matriz_altr():
         matriz = globals()[definir_matriz]
         matriz_amost(matriz)
         try:
-            matriz_temporaria = [float(i) for i in input().split(" ")]
+            matriz_temporaria = [float(i) for i in input().split()]
             if len(matriz_temporaria) != len(matriz[0]):
                 matriz_altr()
             globals()[definir_matriz] = matriz.append(matriz_temporaria.copy())
@@ -144,7 +144,7 @@ def matriz_altr():
             definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:\n")
             matriz = globals()[definir_matriz]
             matriz_amost(matriz)
-            matriz_temporaria = [float(i) for i in input().split(" ")]
+            matriz_temporaria = [float(i) for i in input().split()]
             if len(matriz_temporaria) != len(matriz):
                 matriz_altr()
             for i, z in enumerate(matriz_temporaria):
@@ -193,7 +193,7 @@ def matriz_altr():
             matriz_amost(matriz_temporaria)
             indice_x_alterar = int(input("Qual sera a coluna do item a ser alterada:\n")) - 1
             print(f"Digite os novos valores para esta coluna, respectivamente de cima para baixo:\nSão um total de {len(matriz_temporaria)} elementos na coluna:")
-            elementos = [float(i) for i in input().split(" ")]
+            elementos = [float(i) for i in input().split()]
             print("Para fins de manter as matrizes mais formalizadas, qualquer valor adicional passado sera adionado em novas linhas zeradas.")
             if len(elementos) > len(matriz_temporaria):
                 string_de_zeros_para_adicionar_linhas = "0" * (len(matriz_temporaria[0]))
@@ -229,7 +229,7 @@ def matriz_altr():
             matriz_amost(matriz_temporaria)
             indice_y_alterar = int(input("Qual sera a linha do item a ser alterada:\n")) - 1
             print(f"Digite os novos valores para esta linha, respectivamente da esquerda para a direita:\nSão um total de {len(matriz_temporaria[0])} elementos na linha:")
-            elementos = [float(i) for i in input().split(" ")]
+            elementos = [float(i) for i in input().split()]
             print("Para fins de manter as matrizes mais formalizadas, qualquer valor adicional passado sera adionado em novas colunas zeradas.")
             matriz_temporaria_tamanho_em_y = len(matriz_temporaria)
             elementos_tamanho = len(elementos)
@@ -294,7 +294,7 @@ def matriz_altr():
         '''
 
 def interface():
-    try: 
+    try:
         print("Crie as suas matrizes:\n")
         print("Escreva cada linha de cada matriz, separando-as por Enter as linhas e os elementos por espaço")  
         while True:
