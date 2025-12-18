@@ -4,25 +4,32 @@ import os
 
 def terminal_clear_limpar():
     os.system('cls' if os.name == "nt" else 'clear')
-def matriz_cria(linhas, colunas):
-    matriz_de_retorno = []  # Matriz de retorno do programa
-    contador = 0  # Varivel simples para repetição
-    while (contador < linhas):                                      # | Repetição while simples e eficiente, que retorna erro caso seja passado um valor negativo
-        matriz_temporaria = [float(i) for i in input().split(" ")]  # | Entretanto ao mudar o sistema para uma versão tolerante a erros  usar um loop for
-        if len(matriz_temporaria) < colunas:                        # |
-            string_dos_zeros_para_adicionar_na_linha = "0" * (colunas - len(matriz_temporaria))
-            zeros_em_lista_para_adicionar_na_linha = [float(i) for i in string_dos_zeros_para_adicionar_na_linha]
-            matriz_de_retorno.append(matriz_temporaria.extend(zeros_em_lista_para_adicionar_na_linha.copy()))
-        elif len(matriz_temporaria) > colunas:
-            for i in range(len(matriz_temporaria), colunas):
-                del matriz_temporaria[i]
+def matriz_cria():
+    try:
+        nome = input("Digite o nome que sera dado a essa nova matriz:    ")
+        colunas = int(input("Digite a quantidade de colunas que sera dado a essa nova matriz:     "))
+        linhas = int(input("Digite a quantidade de linhas que essa dado a essa nova matriz:     "))
+        matriz_de_retorno = []  # Matriz de retorno do programa
+        contador = 0  # Varivel simples para repetição
+        while (contador < linhas):                                      # | Repetição while simples e eficiente, que retorna erro caso seja passado um valor negativo
+            matriz_temporaria = [float(i) for i in input().split(" ")]  # | Entretanto ao mudar o sistema para uma versão tolerante a erros  usar um loop for
+            if len(matriz_temporaria) < colunas:                        # |
+                string_dos_zeros_para_adicionar_na_linha = "0" * (colunas - len(matriz_temporaria))
+                zeros_em_lista_para_adicionar_na_linha = [float(i) for i in string_dos_zeros_para_adicionar_na_linha]
+                matriz_de_retorno.append(matriz_temporaria.extend(zeros_em_lista_para_adicionar_na_linha.copy()))
+            elif len(matriz_temporaria) > colunas:
+                for i in range(len(matriz_temporaria), colunas):
+                    del matriz_temporaria[i]
+                    matriz_de_retorno.append(matriz_temporaria.copy())
+            else:
                 matriz_de_retorno.append(matriz_temporaria.copy())
-        else:
-            matriz_de_retorno.append(matriz_temporaria.copy())
-        contador += 1
-    nome = input("Digite o nome que sera dado para essa variavel.")
-    globals()[nome] = matriz_de_retorno
-    return nome
+            contador += 1
+        globals()[nome] = matriz_de_retorno
+        matriz_amost(matriz_de_retorno)
+        return nome
+    except Exception as e:
+        print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")   
+    
 
 
 # Função que compara dus matrizes a partir do tamanho de cada uma e do primeiro elemento da mesma:
@@ -41,7 +48,13 @@ def matriz_comp(a, b):
 
 # Função que soma duas matrizes, percorendo cada elemento da mesma e subtraindo um por um:
 # Patch futuro para permitir a soma de multiplas matrizes de formas eficiente e toleravel a erros e matrizes não feitas nesse sistema
-def matriz_soma(a, b):
+def matriz_soma():
+    terminal_clear_limpar()
+    amots_matriz()
+    matriz1 = input("Digite o nome completo da matriz que voce quer somar")
+    matriz2 = input("Digite o nome completo da segunda matriz que voce quer somar")
+    a = globals()[matriz1]
+    b = globals()[matriz2]
     matriz_de_retorno = []  # Matriz de retorno do programa
     matriz_temporaria = []  # Matriz temporaria que ira armazenar os valores de cada linha, antes de adicionarmos a matriz_de_retorno
     if matriz_comp(a, b):   # Condicinal para saber se as matrizes tem tamanho igual, para efetuar a soma das mesmas
@@ -53,13 +66,20 @@ def matriz_soma(a, b):
             matriz_de_retorno.append(matriz_temporaria.copy())  # Adiciona a matriz_temporaria(que armazena por sua vez a linha y+1) na matriz_de_retorno
             matriz_temporaria.clear()  # Limpa a matriz_temporaria para uma nova repetição
         return matriz_de_retorno  # Retornar a matriz_de_retorno
-    else:  # |
+    else:             # |
+        print("Estas duas matrizes não podem ser somadas\n")
         return False  # | Faz parte da condicinal, retornando False caso as duas matrizes se difiram em tamanho
 
 
 # Função que subtrai duas matrizes, percorendo cada elemento da mesma e subtraindo um por um:
 # Patch futuro para permitir a subtração de multiplas matrizes de forma eficiente e toleravel  a erros e matrizes nao feitas nesse sistema
-def matriz_subt(a, b):
+def matriz_subt():
+    terminal_clear_limpar()
+    amots_matriz()
+    matriz1 = input("Digite o nome completo da matriz que voce quer subtrair")
+    matriz2 = input("Digite o nome completo da segunda matriz que voce quer subtrair")
+    a = globals()[matriz1]
+    b = globals()[matriz2]
     matriz_de_retorno = []  # Matriz de retorno do programa
     matriz_temporaria = []  # Matriz temporaria que ira armazenar os valores de cada linha, antes de adicionarmos a matriz_de_retorno
     if matriz_comp(a, b):   # Condicinal para saber se as matrizes tem tamanho igual, para efetuar a subtração das mesmas
@@ -76,7 +96,11 @@ def matriz_subt(a, b):
 
 
 # Função simples para amostrar/printar uma matriz de forma agradavel para leitura
-def matriz_amost(matriz, nome=None):
+def matriz_amost(nome):
+    if nome == None or nome not in globals():
+        print("Por alguma circunstancia uma matriz não requisitada não foi encontrada")
+        return
+    matriz = globals()[nome]
     print(f"{nome}\n---------", end="   ")
     for i in range(1, len(matriz)+1):
         if i != len(matriz):
@@ -99,11 +123,11 @@ def amots_matriz():
         if not e.startswith("__") and e not in lista_de_variaveis_para_ignorar:
             if isinstance(r, list):
                 if any(isinstance(e, list) for e in r):
-                    matriz_amost(r, e)
+                    matriz_amost(e)
 # Função para adionar, remover e ou alterar uma linha, coluna de uma determinada matriz 2d
 def matriz_altr():
     amots_matriz()
-    a = int(input("Digite 1 pra adicionar, 2 para remover e 3 para alterar as coisas, coloque na frente do mesmo digito 1 para linha, 2 para colunas e 3 para items. \n Digite 999 para voltar para a interface de operaçoes "))
+    a = int(input("Digite 1 pra adicionar, 2 para remover e 3 para alterar as coisas, coloque na frente do mesmo digito 1 para linha, 2 para colunas e 3 para items. \n Digite 111 para voltar para a interface de operaçoes, 000 para limpra a tela e 999 para fechar o programa:\n"))
     if a == 11:
         definir_matriz = input("Digite qual vai ser a matriz a ser alterada, digite cada caractere da mesma:\n")
         matriz = globals()[definir_matriz]
@@ -240,8 +264,17 @@ def matriz_altr():
             globals()[definir_matriz] = matriz_temporaria
         except Exception as e:
             print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
+    elif a == 000:
+        terminal_clear_limpar()
+        print("Terminal limpo")
     elif a == 999:
-        interface()
+        print("Fim do programa")
+        exit()
+    elif a == 111:
+        terminal_clear_limpar()
+        print("Voltando para a interface:")
+
+
     else:
         print("Voçe excutou o programa de forma inadequada.\n")
         interface()
@@ -261,50 +294,57 @@ def matriz_altr():
         '''
 
 def interface():
-    try:
-        print("Digite --> clear nessa aba para limpar a tela")
-        uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n \t 4.Edição das matrizes existentes"))
-        if uy != 1 and uy != 2 and uy != 3:
-            print(f"Digite um numero valido.\n")
-            interface()
-        l_a = int(input("Quantas linhas (a) tera:\n"))
-        c_a = int(input("Quantas colunas (a) tera:\n"))
-        l_b = int(input("Quantas linhas (b) tera:\n"))
-        c_b = int(input("Quantas colunas (b) tera:\n"))
-        print("Escreva cada linha de cada matriz, separando-as por Enter as linhas e os elementos por espaço")
-        print("Matriz (a)")
-        a = matriz_cria(l_a, c_a)
-        print("\nMatriz (b)")
-        b = matriz_cria(l_b, c_b)
-        if uy == 1:
-            c = matriz_soma(a, b)
-            matriz_amost(c)
-            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
-            if k == "y":
-                interface()
-        elif uy == 2:
-            c = matriz_subt(a, b)
-            matriz_amost(c)
-            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
-            if k == "y":
-                interface()
-        elif uy == 3:
-            if matriz_comp(a, b) == True:
-                print("As matrizes podem ser somadas e subtraidas")
-            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
-            if k == "y":
-                interface()
-            else:
-                print("As matrizes não podem ser somadas e nem subtraidas")
-            k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
-            if k == "y":
-                interface()
-        elif uy == 4:
-            matriz_altr()
-        elif uy == "clear":
+    try: 
+        print("Crie as suas matrizes:\n")
+        print("Escreva cada linha de cada matriz, separando-as por Enter as linhas e os elementos por espaço")  
+        while True:
+            r = input("Deseja sair desta parte de criar as matrizes: Sim(y)/Não(n):\n")
+            if r == "y":
+                break
+            matriz_cria()
+        def marca_interface():
             terminal_clear_limpar()
+            print("Digite --> 000 nessa aba para limpar a tela")
+            uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n \t 4.Edição das matrizes existentes"))
+            if uy != 1 and uy != 2 and uy != 3:
+                print(f"Digite um numero valido.\n")
+                marca_interface() 
+            if uy == 1:
+                matriz_soma()
+                k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+                if k == "y":
+                    marca_interface()
+            elif uy == 2:
+                matriz_subt()
+                k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+                if k == "y":
+                    marca_interface()
+            elif uy == 3:
+                matriz1 = input("Digite o nome completo da matriz que voce quer comparar")
+                matriz2 = input("Digite o nome completo da segunda matriz que voce quer comparar")
+                a = globals()[matriz1]
+                b = globals()[matriz2]
+                if matriz_comp(a, b) == True:
+                    print("As matrizes podem ser somadas e subtraidas")
+                    k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+                    if k == "y":
+                        marca_interface()
+                else:
+                    print("As matrizes não podem ser somadas e nem subtraidas")
+                    k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
+                    if k == "y":
+                        marca_interface()
+            elif uy == 4:
+                matriz_altr()
+            elif uy == 000:
+                terminal_clear_limpar()
+                marca_interface()
+            elif uy == 999:
+                exit()
+            else:
+                print("Digite um numero/opção valida:\n")
+                marca_interface()
     except Exception as e:
         print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")
 
-nomedamatriz = matriz_cria(2, 2)
-matriz_amost(globals()[nomedamatriz], nomedamatriz)
+interface()
