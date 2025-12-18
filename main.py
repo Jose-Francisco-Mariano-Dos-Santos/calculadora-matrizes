@@ -51,8 +51,8 @@ def matriz_comp(a, b):
 def matriz_soma():
     terminal_clear_limpar()
     amots_matriz()
-    matriz1 = input("Digite o nome completo da matriz que voce quer somar")
-    matriz2 = input("Digite o nome completo da segunda matriz que voce quer somar")
+    matriz1 = input("Digite o nome completo da matriz que voce quer somar:\t")
+    matriz2 = input("Digite o nome completo da segunda matriz que voce quer somar:\t")
     nome = str(matriz1)+"+"+str(matriz2)
     a = globals()[matriz1]
     b = globals()[matriz2]
@@ -67,9 +67,10 @@ def matriz_soma():
             matriz_de_retorno.append(matriz_temporaria.copy())  # Adiciona a matriz_temporaria(que armazena por sua vez a linha y+1) na matriz_de_retorno
             matriz_temporaria.clear()  # Limpa a matriz_temporaria para uma nova repetição
         globals()[nome] = matriz_de_retorno
+        terminal_clear_limpar()
         matriz_amost(nome)                                # Amostra o resultado da operação
     else:             # |
-        print("Estas duas matrizes não podem ser somadas\n")
+        print("Estas duas matrizes não podem ser somadas.\n")
         return False  # | Faz parte da condicinal, retornando False caso as duas matrizes se difiram em tamanho
 
 
@@ -78,8 +79,8 @@ def matriz_soma():
 def matriz_subt():
     terminal_clear_limpar()
     amots_matriz()
-    matriz1 = input("Digite o nome completo da matriz que voce quer subtrair")
-    matriz2 = input("Digite o nome completo da segunda matriz que voce quer subtrair")
+    matriz1 = input("Digite o nome completo da matriz que voce quer subtrair:\t")
+    matriz2 = input("Digite o nome completo da segunda matriz que voce quer subtrair:\t")
     nome = str(matriz1)+"+"+str(matriz2)
     a = globals()[matriz1]
     b = globals()[matriz2]
@@ -94,6 +95,7 @@ def matriz_subt():
             matriz_de_retorno.append(matriz_temporaria.copy())  # Adiciona a matriz_temporaria(que armazena por usa vez alinha y+1) na matriz_de_retorno
             matriz_temporaria.clear()                           # Limpa a matriz_temporaria para uma nova repetição
         globals()[nome] = matriz_de_retorno
+        terminal_clear_limpar()
         matriz_amost(nome)                                # Amostra o resultado da operação
     else:             # |
         return False  # |Faz parte da condicinal, retornando False caso as duas matrizes se difiram em tamanho
@@ -300,10 +302,7 @@ def marca_interface():
     try:
         terminal_clear_limpar()
         print("Digite --> 000 nessa aba para limpar a tela")
-        uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n \t 4.Edição das matrizes existentes\n \t"))
-        if uy != 1 and uy != 2 and uy != 3:
-            print(f"Digite um numero valido.\n")
-            marca_interface() 
+        uy = int(input("Digite o numero corespondente a operação \n \t 1. Soma de duas matrizes \n \t 2. Subtração de duas matrizes \n \t 3. Comparaçõa de duas matrizes\n \t 4.Edição das matrizes existentes\n\n\t"))
         if uy == 1:
             matriz_soma()
             k = input("Deseja continuar a realizar as operações: Sim(y)/Não(n)\n")
