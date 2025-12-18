@@ -1,7 +1,21 @@
 # Função que cria e define os valores dos elementos da matriz apos receber o numero de linhas e colunas:
 # Patch futuro que permite definir o valor da matriz sem ter a necessidade de abrir o terminal para preencher os valores
-import os
+import os, json
 
+'''def salvar_arq():
+    lista_de_variaveis_para_ignorar = ['globals()', 'amots_matriz']
+    dicionario = {}
+    for e, r in globals().items():
+        if not e.startswith("__") and e not in lista_de_variaveis_para_ignorar:
+            if isinstance(r, list):
+                if any(isinstance(e, list) for e in r):
+                    dicionario[e] = globals()[e]
+    with open('fixo.json', 'w', encoding='utf-8') as f:
+        json.dump(dicionario, f, indent=4, ensure_ascii=False)
+def ler_arq():
+    with open('fixo.json', 'r', encoding='utf-8') as f:
+        Adicioanar_ao_globals = json.load(f)
+    for i in Adicioanar_ao_globals.ite'''
 def terminal_clear_limpar():
     os.system('cls' if os.name == "nt" else 'clear')
 def matriz_cria():
@@ -25,7 +39,9 @@ def matriz_cria():
                 matriz_de_retorno.append(matriz_temporaria.copy())
             contador += 1
         globals()[nome] = matriz_de_retorno
+
         matriz_amost(nome)
+
         return nome
     except Exception as e:
         print(f"Houve algum erro, se atente aos textos e responda o programa de forma adequada:\nErro --> {e}")   
@@ -81,7 +97,7 @@ def matriz_subt():
     amots_matriz()
     matriz1 = input("Digite o nome completo da matriz que voce quer subtrair:\t")
     matriz2 = input("Digite o nome completo da segunda matriz que voce quer subtrair:\t")
-    nome = str(matriz1)+"+"+str(matriz2)
+    nome = str(matriz1)+"-"+str(matriz2)
     a = globals()[matriz1]
     b = globals()[matriz2]
     matriz_de_retorno = []  # Matriz de retorno do programa
